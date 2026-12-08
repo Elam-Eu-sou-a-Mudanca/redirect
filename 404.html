@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NWSN84T5');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Eu Sou a Mudança</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F5F0E8;color:#2B2520;font:18px/1.5 system-ui,-apple-system,sans-serif}
+  p{padding:24px;text-align:center;max-width:420px}
+</style>
+<script src="/lib.js"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NWSN84T5"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<p id="msg">Abrindo…</p>
+<script>
+{
+  const msg = document.getElementById('msg');
+  const falhar = (t) => { msg.textContent = t; };
+  const slug = decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, '').toLowerCase();
+
+  if (!/^[a-z0-9_-]{1,60}$/.test(slug)) {
+    falhar('Este link não existe ou foi desativado.');
+  } else {
+    fetch('/links/' + slug + '.json', { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((l) => {
+        const destino = LINKS.linkFinal(l, location.search);
+        let foi = false;
+        const ir = () => { if (!foi) { foi = true; location.replace(destino); } };
+        // Conta o clique no GTM e redireciona. Se o GTM demorar, vai assim mesmo.
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'link_curto', link_slug: slug, eventCallback: ir, eventTimeout: 600 });
+        setTimeout(ir, 700);
+      })
+      .catch(() => falhar('Este link não existe ou foi desativado.'));
+  }
+}
+</script>
+</body>
+</html>

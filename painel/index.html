@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Links curtos · Eu Sou a Mudança</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F5F0E8;--paper:#FFFFFF;--ink:#1A1612;--soft:#5A5048;--line:#E6DAC6;--gold:#C29A55;--deep:#14110E;--ok:#2F6B45;--err:#9A3B2E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+h1,h2{font-family:'Lora',Georgia,serif;font-weight:600;margin:0;line-height:1.2}
+header{background:var(--deep);color:#F4EDE2;padding:28px max(5vw,16px)}
+header h1{font-size:28px}
+header p{margin:6px 0 0;color:#C9BDAA;font-size:15px}
+main{max-width:1000px;margin:0 auto;padding:28px max(5vw,16px) 60px;display:grid;gap:28px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px}
+.box h2{font-size:21px;margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 16px}
+label{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:5px}
+input{width:100%;font:16px 'DM Sans',sans-serif;padding:11px 12px;border:1px solid #D8CBB4;border-radius:10px;background:#FFFDF9;color:var(--ink)}
+input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.full{grid-column:1/-1}
+.pre{display:flex;align-items:center;border:1px solid #D8CBB4;border-radius:10px;background:#FFFDF9;overflow:hidden}
+.pre span{padding:11px 0 11px 12px;color:var(--soft);white-space:nowrap;font-size:15px}
+.pre input{border:0;border-radius:0;padding-left:2px;background:transparent}
+.pre input:focus{outline:0}
+.pre:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+details.utm{margin-top:4px}
+details.utm summary{cursor:pointer;font-weight:700;color:var(--soft);font-size:14px;padding:6px 0;min-height:32px}
+.preview{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14px;display:grid;gap:6px;overflow-wrap:anywhere}
+.preview b{color:var(--soft);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button,.btn{font:700 15px 'DM Sans',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.primary{background:linear-gradient(180deg,#DCC08A,#C29A55);border-color:#C29A55;color:#17130F}
+.small{min-height:38px;padding:0 14px;font-size:14px}
+.danger{color:var(--err)}
+.msg{font-size:14px;font-weight:500}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tools input{max-width:320px}
+.list{display:grid;gap:12px}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;background:#FFFDF9}
+.item .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.item .nome{font-weight:700;font-size:17px}
+.item .curto{font-family:'Lora',Georgia,serif;font-size:18px;color:#7A5A2C;overflow-wrap:anywhere}
+.item .dest{color:var(--soft);font-size:13.5px;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.empty{color:var(--soft);text-align:center;padding:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--deep);color:#F4EDE2;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script src="/lib.js"></script>
+</head>
+<body>
+<header>
+  <h1>Links curtos · Eu Sou a Mudança</h1>
+  <p>Crie, copie e edite os links de redirect.eusouamudanca.com</p>
+</header>
+
+<main>
+  <section class="box" id="novo">
+    <h2 id="form-titulo">Novo link</h2>
+    <p class="hint">Cole o link de destino. Se ele já vier com UTMs, eles são separados nos campos automaticamente.</p>
+    <form id="form" autocomplete="off">
+      <div class="grid">
+        <div class="full"><label for="destino">Link de destino</label><input id="destino" required placeholder="https://vidaplena.eusouamudanca.com/"></div>
+        <div><label for="nome">Nome (para você achar depois)</label><input id="nome" placeholder="Ex.: Bio Instagram · VSL"></div>
+        <div><label for="slug">Final do link</label>
+          <div class="pre"><span>redirect.eusouamudanca.com/</span><input id="slug" placeholder="deixe vazio para gerar"></div></div>
+      </div>
+      <details class="utm" open>
+        <summary>UTMs</summary>
+        <div class="grid">
+          <div><label for="utm_source">utm_source</label><input id="utm_source" placeholder="instagram"></div>
+          <div><label for="utm_medium">utm_medium</label><input id="utm_medium" placeholder="bio"></div>
+          <div><label for="utm_campaign">utm_campaign</label><input id="utm_campaign" placeholder="vida-plena"></div>
+          <div><label for="utm_content">utm_content</label><input id="utm_content"></div>
+          <div><label for="utm_term">utm_term</label><input id="utm_term"></div>
+        </div>
+      </details>
+      <div class="preview" id="preview" hidden></div>
+      <div class="row">
+        <button type="submit" class="primary" id="salvar">Salvar no GitHub</button>
+        <button type="button" id="copiarFinal">Copiar link final</button>
+        <button type="button" id="limpar">Limpar</button>
+        <span class="msg" id="msg" role="status"></span>
+      </div>
+      <p class="hint" style="margin:14px 0 0">“Salvar no GitHub” abre o GitHub com o link preenchido: confira e clique em <b>Commit changes</b>. Em cerca de 1 minuto o link curto passa a funcionar.</p>
+    </form>
+  </section>
+
+  <section class="box">
+    <div class="tools">
+      <h2>Links salvos</h2>
+      <input id="busca" type="search" placeholder="Buscar por nome, final ou destino" aria-label="Buscar links">
+    </div>
+    <div class="list" id="lista"><p class="empty">Carregando…</p></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const L = window.LINKS;
+  const $ = (id) => document.getElementById(id);
+  const campos = ['destino', 'nome', 'slug', ...L.UTMS];
+  let todos = [];
+  let editando = null;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1800); };
+  const copiar = async (t) => {
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (x) {} a.remove(); }
+    toast('Copiado: ' + t);
+  };
+  const aleatorio = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
+  const msg = (t, tipo) => { const m = $('msg'); m.textContent = t || ''; m.className = 'msg ' + (tipo || ''); };
+
+  // Ao colar um link com UTMs, separa os UTMs nos campos (só preenche campos vazios).
+  function separarUtms() {
+    let v = $('destino').value.trim();
+    if (!v) return;
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
+    let frag = ''; const h = v.indexOf('#'); if (h >= 0) { frag = v.slice(h); v = v.slice(0, h); }
+    const q = v.indexOf('?');
+    if (q >= 0) {
+      const base = v.slice(0, q); const resto = [];
+      for (const p of v.slice(q + 1).split('&')) {
+        if (!p) continue;
+        const [k, val = ''] = p.split('=');
+        const key = decodeURIComponent(k).toLowerCase();
+        if (L.UTMS.includes(key)) {
+          let dec = ''; try { dec = decodeURIComponent(val.replace(/\+/g, ' ')); } catch (e) { dec = val; }
+          if (!$(key).value && dec.toUpperCase() !== 'MUDE_ESTE_VALOR') $(key).value = dec;
+        } else resto.push(p);
+      }
+      v = base + (resto.length ? '?' + resto.join('&') : '');
+    }
+    $('destino').value = v + frag;
+  }
+
+  function dados() {
+    const d = {};
+    for (const c of campos) d[c] = $(c).value.trim();
+    d.slug = d.slug.toLowerCase();
+    for (const u of L.UTMS) if (d[u].toUpperCase() === 'MUDE_ESTE_VALOR') d[u] = '';
+    return d;
+  }
+
+  function atualizarPrevia() {
+    const d = dados();
+    const p = $('preview');
+    if (!d.destino) { p.hidden = true; return; }
+    p.hidden = false;
+    const slug = d.slug || '(gerado ao salvar)';
+    p.innerHTML = '<div><b>Link curto:</b> ' + esc('redirect.eusouamudanca.com/' + slug) + '</div><div><b>Vai para:</b> ' + esc(L.linkFinal(d, '')) + '</div>';
+  }
+
+  function validar(d) {
+    if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(d.destino)) return 'Cole um link de destino válido, começando com https://';
+    if (/redirect\.eusouamudanca\.com/i.test(d.destino)) return 'O destino é outro link curto daqui. Use o endereço final da página.';
+    if (!L.slugValido(d.slug)) return 'No final do link, use só letras sem acento, números, hífen e underline. Alguns nomes (como “painel”) são reservados.';
+    if (todos.some((l) => l.slug === d.slug && l.slug !== editando)) return 'Já existe um link com o final “' + d.slug + '”. Escolha outro.';
+    return '';
+  }
+
+  function conteudo(d, criado) {
+    const o = { nome: d.nome, destino: d.destino };
+    for (const u of L.UTMS) o[u] = d[u];
+    o.criado = criado || new Date().toLocaleDateString('sv-SE');
+    return JSON.stringify(o, null, 2) + '\n';
+  }
+
+  $('form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    separarUtms();
+    if (!$('destino').value.trim()) { msg('Cole o link de destino.', 'err'); return; }
+    if (!$('slug').value.trim()) { let s; do { s = aleatorio(); } while (todos.some((l) => l.slug === s)); $('slug').value = s; }
+    const d = dados();
+    const erro = validar(d);
+    if (erro) { msg(erro, 'err'); return; }
+    const antigo = editando && todos.find((l) => l.slug === editando);
+    let url;
+    if (antigo && antigo.slug === d.slug) {
+      // Editar: abre o editor do arquivo. O conteúdo novo vai copiado para colar por cima.
+      copiar(conteudo(d, antigo.criado));
+      url = 'https://github.com/' + L.REPO + '/edit/main/links/' + encodeURIComponent(d.slug) + '.json';
+      msg('O conteúdo novo foi copiado. No GitHub, apague o texto do arquivo, cole e clique em Commit changes.', 'ok');
+    } else {
+      url = 'https://github.com/' + L.REPO + '/new/main?filename=' + encodeURIComponent('links/' + d.slug + '.json') + '&value=' + encodeURIComponent(conteudo(d, antigo && antigo.criado));
+      msg(antigo ? 'Você mudou o final do link: salve o novo no GitHub e depois exclua o antigo (“' + antigo.slug + '”).' : 'Confira no GitHub e clique em Commit changes.', 'ok');
+    }
+    window.open(url, '_blank', 'noopener');
+    copiar(L.curto(d.slug));
+    atualizarPrevia();
+  });
+
+  $('copiarFinal').addEventListener('click', () => { separarUtms(); const d = dados(); if (!d.destino) { msg('Cole o link de destino.', 'err'); return; } copiar(L.linkFinal(d, '')); });
+  $('limpar').addEventListener('click', () => { limpar(); });
+  function limpar() { for (const c of campos) $(c).value = ''; editando = null; $('form-titulo').textContent = 'Novo link'; $('salvar').textContent = 'Salvar no GitHub'; msg(''); atualizarPrevia(); }
+  $('destino').addEventListener('paste', () => setTimeout(() => { separarUtms(); atualizarPrevia(); }, 0));
+  $('destino').addEventListener('blur', () => { separarUtms(); atualizarPrevia(); });
+  for (const c of campos) $(c).addEventListener('input', atualizarPrevia);
+
+  function preencher(l, modo) {
+    for (const c of campos) $(c).value = l[c] || '';
+    if (modo === 'duplicar') { $('slug').value = ''; $('nome').value = (l.nome || '') + ' (cópia)'; editando = null; $('form-titulo').textContent = 'Novo link (cópia)'; $('salvar').textContent = 'Salvar no GitHub'; }
+    else { editando = l.slug; $('form-titulo').textContent = 'Editando: ' + l.slug; $('salvar').textContent = 'Salvar alterações no GitHub'; }
+    msg(''); atualizarPrevia();
+    $('novo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function render() {
+    const b = $('busca').value.trim().toLowerCase();
+    const lista = todos.filter((l) => !b || [l.slug, l.nome, l.destino, ...L.UTMS.map((u) => l[u])].join(' ').toLowerCase().includes(b));
+    const el = $('lista');
+    if (!todos.length) { el.innerHTML = '<p class="empty">Nenhum link salvo ainda.</p>'; return; }
+    if (!lista.length) { el.innerHTML = '<p class="empty">Nenhum link encontrado.</p>'; return; }
+    el.innerHTML = lista.map((l, i) => {
+      const tags = L.UTMS.filter((u) => l[u]).map((u) => '<span class="tag">' + esc(u.replace('utm_', '')) + ': ' + esc(l[u]) + '</span>').join('');
+      return '<div class="item">' +
+        '<div class="top"><span class="nome">' + esc(l.nome || l.slug) + '</span><span class="dest">' + esc(l.criado || '') + '</span></div>' +
+        '<div class="curto">redirect.eusouamudanca.com/' + esc(l.slug) + '</div>' +
+        '<div class="dest">→ ' + esc(L.linkFinal(l, '')) + '</div>' +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+        '<div class="acts">' +
+          '<button class="small primary" data-a="curto" data-i="' + i + '">Copiar link curto</button>' +
+          '<button class="small" data-a="final" data-i="' + i + '">Copiar link final</button>' +
+          '<button class="small" data-a="editar" data-i="' + i + '">Editar</button>' +
+          '<button class="small" data-a="duplicar" data-i="' + i + '">Duplicar</button>' +
+          '<a class="btn small danger" target="_blank" rel="noopener" href="https://github.com/' + L.REPO + '/delete/main/links/' + encodeURIComponent(l.slug) + '.json">Excluir</a>' +
+        '</div></div>';
+    }).join('');
+    el.querySelectorAll('button[data-a]').forEach((btn) => btn.addEventListener('click', () => {
+      const l = lista[+btn.dataset.i];
+      const a = btn.dataset.a;
+      if (a === 'curto') copiar(L.curto(l.slug));
+      else if (a === 'final') copiar(L.linkFinal(l, ''));
+      else preencher(l, a);
+    }));
+  }
+  $('busca').addEventListener('input', render);
+
+  // Lista os arquivos da pasta links/ pela API pública do GitHub e lê cada um.
+  async function carregar() {
+    try {
+      const r = await fetch('https://api.github.com/repos/' + L.REPO + '/contents/links?ref=main', { cache: 'no-store' });
+      if (!r.ok) throw new Error('api ' + r.status);
+      const arqs = (await r.json()).filter((f) => f.type === 'file' && /\.json$/.test(f.name));
+      const lidos = await Promise.all(arqs.map(async (f) => {
+        const slug = f.name.replace(/\.json$/, '');
+        try {
+          const x = await fetch(f.download_url, { cache: 'no-store' });
+          const l = await x.json();
+          return Object.assign({}, l, { slug });
+        } catch (e) { return null; }
+      }));
+      todos = lidos.filter(Boolean).sort((a, b) => String(b.criado || '').localeCompare(String(a.criado || '')) || a.slug.localeCompare(b.slug));
+      render();
+    } catch (e) {
+      $('lista').innerHTML = '<p class="empty">Não consegui carregar a lista agora. Atualize a página em alguns minutos.</p>';
+    }
+  }
+  carregar();
+}
+</script>
+</body>
+</html>
