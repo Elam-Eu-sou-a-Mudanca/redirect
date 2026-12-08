@@ -25,12 +25,13 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
 .full{grid-column:1/-1}
 .pre{display:flex;align-items:center;border:1px solid #D8CBB4;border-radius:10px;background:#FFFDF9;overflow:hidden}
-.pre span{padding:11px 0 11px 12px;color:var(--soft);white-space:nowrap;font-size:15px}
+.pre span{flex:none;padding:11px 0 11px 12px;color:var(--soft);white-space:nowrap;font-size:15px}
 .pre input{border:0;border-radius:0;padding-left:2px;background:transparent}
 .pre input:focus{outline:0}
 .pre:focus-within{outline:2px solid var(--gold);outline-offset:1px}
 details.utm{margin-top:4px}
 details.utm summary{cursor:pointer;font-weight:700;color:var(--soft);font-size:14px;padding:6px 0;min-height:32px}
+.preview[hidden]{display:none}
 .preview{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:14px;display:grid;gap:6px;overflow-wrap:anywhere}
 .preview b{color:var(--soft);font-weight:700}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
@@ -73,8 +74,8 @@ button:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-of
     <form id="form" autocomplete="off">
       <div class="grid">
         <div class="full"><label for="destino">Link de destino</label><input id="destino" required placeholder="https://vidaplena.eusouamudanca.com/"></div>
-        <div><label for="nome">Nome (para você achar depois)</label><input id="nome" placeholder="Ex.: Bio Instagram · VSL"></div>
-        <div><label for="slug">Final do link</label>
+        <div class="full"><label for="nome">Nome (para você achar depois)</label><input id="nome" placeholder="Ex.: Bio Instagram · VSL"></div>
+        <div class="full"><label for="slug">Final do link</label>
           <div class="pre"><span>redirect.eusouamudanca.com/</span><input id="slug" placeholder="deixe vazio para gerar"></div></div>
       </div>
       <details class="utm" open>
